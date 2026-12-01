@@ -155,7 +155,7 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 #map .st { cursor: pointer; }
 #map .st:hover circle, #map .st:focus-visible circle { r: 32; }
 #map .st.central:hover circle { r: 42; }
-.map-legend { position: absolute; left: 12px; bottom: 12px; display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 8px 12px; border-radius: 12px; background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--line); font-size: 13px; }
+.map-legend { position: absolute; left: 12px; top: 12px; display: flex; flex-wrap: wrap; gap: 6px 14px; padding: 8px 12px; border-radius: 12px; background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--line); font-size: 13px; }
 .map-legend i { display: inline-block; width: 18px; height: 6px; border-radius: 3px; margin-right: 6px; vertical-align: 2px; }
 .map-legend i.l1 { background: var(--l1); }
 .map-legend i.l2 { background: var(--l2); }
