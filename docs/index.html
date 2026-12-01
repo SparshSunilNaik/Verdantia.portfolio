@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Verdantia Metro</title>
+  <meta name="description" content="Verdantia: a city drawn by hand and a 27-station metro routed by algorithms. Plan a trip with Dijkstra, build the network with Prim's, read the timetable, and explore the city's budget. A DAA course project from KLE Technological University.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("vd-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) { document.documentElement.setAttribute("data-theme", "light"); }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&family=Lexend:wght@400;500;600&family=Kalam:wght@400;700&family=Kode+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="#top" aria-label="Verdantia, back to top"><img src="favicon.svg" alt=""><span>Verdantia</span></a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#metro">Metro</a>
+        <a href="#paper">Paper</a>
+        <a href="#city">City</a>
+        <a href="#decisions">Decisions</a>
+        <a href="#algorithms">Algorithms</a>
+        <a href="#team">Team</a>
+      </nav>
+      <button class="icon-btn" id="theme-btn" type="button" aria-label="Switch to blueprint mode" title="Switch theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/></svg>
+      </button>
+      <a class="icon-btn" href="https://github.com/SparshSunilNaik/Verdantia.portfolio" aria-label="Source on GitHub" title="Source on GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <p class="note-hand">a DAA course project, KLE Technological University</p>
+        <h1>A city drawn by hand. <span>Routed by algorithms.</span></h1>
+        <p class="lede">Verdantia is a city we planned on paper, from the river banks to the courthouse roundabout, and then wired with a metro. Every station, distance and fare on this page comes from that drawing and the C++ program we wrote to run it.</p>
+        <dl class="stats">
+          <div><dt>Stations</dt><dd>27</dd></div>
+          <div><dt>Of track</dt><dd>69 km</dd></div>
+          <div><dt>Lines</dt><dd>2</dd></div>
+          <div><dt>City budget</dt><dd>₹78,300 cr</dd></div>
+        </dl>
+        <div class="actions"><a class="btn primary" href="#metro">Ride the metro</a><a class="btn" href="#paper">See the drawing</a></div>
+      </div>
+      <figure class="hero-map" aria-label="The hand-drawn city map, with the metro lines drawing themselves in colour from Central station">
+        <div class="pan"><svg id="hero-svg" viewBox="0 0 1668 1928" preserveAspectRatio="xMidYMid slice"></svg></div>
+        <figcaption><span class="dot l1"></span>Line 1, 24 km <span class="dot l2"></span>Line 2, 45 km</figcaption>
+      </figure>
+    </section>
+
+    <section class="block wrap" id="metro">
+      <div class="sec-head">
+        <span class="sec-tag">01</span>
+        <div>
+          <h2>Ride the metro</h2>
+          <p>The network from <code>CourseProj.cpp</code>, laid over the city drawing. Tap a station to start, tap another to finish, or pick a tool. Each one runs the same logic as the program.</p>
+        </div>
+      </div>
+      <div class="metro">
+        <div class="map-card">
+          <svg id="map" viewBox="0 0 1668 1928" role="img" aria-label="Verdantia metro map with 27 stations"></svg>
+          <div class="map-legend"><span><i class="l1"></i>Line 1</span><span><i class="l2"></i>Line 2</span><span><i class="ic"></i>Central, station 1</span></div>
+        </div>
+        <div class="tools">
+          <div class="tool-tabs" role="tablist" aria-label="Tools" id="tool-tabs">
+            <button type="button" role="tab" data-tool="trip" aria-selected="true">Trip</button>
+            <button type="button" role="tab" data-tool="net" aria-selected="false">Network</button>
+            <button type="button" role="tab" data-tool="time" aria-selected="false">Timetable</button>
+            <button type="button" role="tab" data-tool="lost" aria-selected="false">Lost &amp; found</button>
+            <button type="button" role="tab" data-tool="pass" aria-selected="false">Passengers</button>
+          </div>
+          <div class="tool" id="tool-body" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block wrap" id="paper">
+      <div class="sec-head">
+        <span class="sec-tag">02</span>
+        <div>
+          <h2>Paper to ink</h2>
+          <p>Our working copy of the drawing, with every station circled in red and every distance pencilled in purple, beside the network it became. Drag the handle.</p>
+        </div>
+      </div>
+      <div class="compare" id="compare">
+        <svg id="ink" viewBox="0 0 1668 1928" aria-hidden="true"></svg>
+        <div class="scan" id="scan"><img src="img/metro.jpg" alt="The team's annotated city drawing, with stations circled and distances written in" width="1400" height="1618"></div>
+        <input type="range" id="compare-range" min="0" max="100" value="50" aria-label="Reveal the drawing or the digital map">
+        <div class="handle" id="handle" aria-hidden="true"></div>
+        <span class="cmp-label left">pencil</span><span class="cmp-label right">ink</span>
+      </div>
+      <p class="aside">The distance table on the old Blueprint page agrees with the code on 347 of 351 station pairs. The other two (stations 3 to 6, and 25 to 27) look like slips in the table, so this map follows the code.</p>
+    </section>
+
+    <section class="block wrap" id="city">
+      <div class="sec-head">
+        <span class="sec-tag">03</span>
+        <div>
+          <h2>The city around it</h2>
+          <p>A metro needs a city. Verdantia sits by the Malaprabha river with twenty lakh people and a yearly budget of ₹78,300 crore. The nine sectors below add up to exactly that.</p>
+        </div>
+      </div>
+      <div class="city">
+        <div class="budget-card">
+          <div class="treemap" id="treemap" role="img" aria-label="Budget by sector"></div>
+          <div class="budget-info" id="budget-info"></div>
+        </div>
+        <div class="facts" id="facts"></div>
+      </div>
+    </section>
+
+    <section class="block wrap" id="decisions">
+      <div class="sec-head">
+        <span class="sec-tag">04</span>
+        <div>
+          <h2>How we chose what to build</h2>
+          <p>Seven problems with the city's railway, seven ideas for fixing them, and a structured way to decide: the Analytic Hierarchy Process, which compares every option against every other on four criteria.</p>
+        </div>
+      </div>
+      <ol class="route" id="route"></ol>
+      <div class="cases" id="cases"></div>
+    </section>
+
+    <section class="block wrap" id="algorithms">
+      <div class="sec-head">
+        <span class="sec-tag">05</span>
+        <div>
+          <h2>Under the hood</h2>
+          <p>The algorithms behind each part of the system, with their costs. Each one links to the tool above that runs it.</p>
+        </div>
+      </div>
+      <div class="tbl" id="algos"></div>
+      <div class="lessons">
+        <h3>Lessons from the build</h3>
+        <div class="lesson-grid" id="lessons"></div>
+      </div>
+      <div class="sdgs" id="sdgs"></div>
+    </section>
+
+    <section class="block wrap" id="team">
+      <div class="sec-head">
+        <span class="sec-tag">06</span>
+        <div>
+          <h2>The planning committee</h2>
+          <p>Four of us, one city. Course: Design and Analysis of Algorithms, with K.M.M. Rajashekaraiah, at KLE Technological University.</p>
+        </div>
+      </div>
+      <div class="team" id="team-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span><a href="https://github.com/SparshSunilNaik/Verdantia.portfolio">Verdantia.portfolio</a>. The original 2025 pages and the C++ source are in the repository.</span>
+      <span>Station positions are read from the team's annotated drawing.</span>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/metro.js"></script>
+  <script src="js/tools.js"></script>
+  <script src="js/compare.js"></script>
+  <script src="js/city.js"></script>
+  <script src="js/story.js"></script>
+</body>
+</html>
