@@ -126,3 +126,24 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   html { scroll-behavior: auto; }
   .hero-map .pan { animation: none; }
 }
+
+/* ---------- map drawing (hero, metro, paper-to-ink) ---------- */
+.map-img { opacity: var(--map-img); filter: var(--map-filter); }
+.track { fill: none; stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; transition: stroke-width .25s, opacity .25s; }
+.track.l1 { stroke: var(--l1); }
+.track.l2 { stroke: var(--l2); }
+.track.drawing { stroke-dasharray: 1; stroke-dashoffset: 1; animation: drawline 3.2s cubic-bezier(.45, .05, .25, 1) .3s forwards; stroke-width: 17; }
+.track.drawing.l2 { animation-delay: .9s; }
+@keyframes drawline { to { stroke-dashoffset: 0; } }
+.st circle { fill: var(--surface); stroke: var(--ink); stroke-width: 6; transition: fill .2s, stroke .2s, r .2s; }
+.st.l1 circle { stroke: var(--l1); }
+.st.l2 circle { stroke: var(--l2); }
+.st.central circle { stroke: var(--ink); stroke-width: 9; }
+.st text { font: 600 26px var(--mono); text-anchor: middle; fill: var(--ink); pointer-events: none; }
+.st.central text { font-size: 30px; }
+#hero-svg .st { opacity: 0; animation: pop .4s ease-out forwards; }
+@keyframes pop { from { opacity: 0; transform-box: fill-box; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .track.drawing { animation: none; stroke-dashoffset: 0; }
+  #hero-svg .st { animation: none; opacity: 1; }
+}
