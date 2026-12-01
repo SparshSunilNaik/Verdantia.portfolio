@@ -79,9 +79,9 @@ window.VD = {
 
   // index.html
   team: [
-    { name: "Sparsh Sunil Naik", photo: "img/sparsh.jpg", links: [["LinkedIn", "https://www.linkedin.com/in/sparsh-naik-032362267/"], ["GitHub", "https://github.com/SparshSunilNaik"]] },
-    { name: "Rishi P Kulkarni", links: [["LinkedIn", "https://www.linkedin.com/in/rishipkulkarni/"], ["GitHub", "https://github.com/geeky-rish"], ["Verdantia site", "https://geeky-rish.github.io/proj-verdantia.github.io/"]] },
-    { name: "Amaanali Doddamani", links: [["LinkedIn", "https://www.linkedin.com/in/amaanali-doddamani-42b598293/"], ["GitHub", "https://github.com/AMAANALI70"], ["Verdantia site", "https://amaanali70.github.io/verdantiacity/index.html"]] },
-    { name: "Simran R Kalkeri", links: [["LinkedIn", "https://www.linkedin.com/in/simran-kalkeri-3078b4343/"], ["GitHub", "https://github.com/01fe23bci087"]] }
+    { name: "Sparsh Sunil Naik", short: "Sparsh", photo: "img/sparsh.jpg", links: [["LinkedIn", "https://www.linkedin.com/in/sparsh-naik-032362267/"], ["GitHub", "https://github.com/SparshSunilNaik"]] },
+    { name: "Rishi P Kulkarni", short: "Rishi", links: [["LinkedIn", "https://www.linkedin.com/in/rishipkulkarni/"], ["GitHub", "https://github.com/geeky-rish"], ["Verdantia site", "https://geeky-rish.github.io/proj-verdantia.github.io/"]] },
+    { name: "Amaanali Doddamani", short: "Amaan", links: [["LinkedIn", "https://www.linkedin.com/in/amaanali-doddamani-42b598293/"], ["GitHub", "https://github.com/AMAANALI70"], ["Verdantia site", "https://amaanali70.github.io/verdantiacity/index.html"]] },
+    { name: "Simran R Kalkeri", short: "Simran", links: [["LinkedIn", "https://www.linkedin.com/in/simran-kalkeri-3078b4343/"], ["GitHub", "https://github.com/01fe23bci087"]] }
   ]
 };
