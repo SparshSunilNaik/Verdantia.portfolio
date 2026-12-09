@@ -53,11 +53,9 @@
   }).join("") + "</div>";
 
   /* ---------- team ---------- */
-  function initials(n) { return n.split(" ").filter(function (w) { return w.length > 1; }).slice(0, 2).map(function (w) { return w[0]; }).join(""); }
   function owns(p) { return V.cases.filter(function (c) { return c[1].split(", ").indexOf(p.short) !== -1; }).map(function (c) { return c[0]; }); }
   document.getElementById("team-list").innerHTML = V.team.map(function (p) {
     var o = owns(p);
-    return '<article class="member">' + (p.photo ? '<img src="' + p.photo + '" alt="' + esc(p.name) + '" width="420" height="525" loading="lazy">' : '<div class="avatar" aria-hidden="true">' + initials(p.name) + "</div>") +
-      "<div><h3>" + esc(p.name) + '</h3><p class="owns">' + o.map(esc).join(", ") + '</p><div class="links">' + p.links.map(function (l) { return '<a href="' + l[1] + '" rel="noopener">' + esc(l[0]) + "</a>"; }).join("") + "</div></div></article>";
+    return '<article class="member"><h3>' + esc(p.name) + '</h3><p class="owns">' + o.map(esc).join(", ") + '</p><div class="links">' + p.links.map(function (l) { return '<a href="' + l[1] + '" rel="noopener">' + esc(l[0]) + "</a>"; }).join("") + "</div></article>";
   }).join("");
 })();
